@@ -1,31 +1,21 @@
-# Vocal Mix AI MVP — Cloud deployment
+# Vocal Mix AI 1.0
 
-## Renderでの起動
+## Features
+- Multi-track WAV/FLAC/AIFF input and filename role detection
+- Per-track gain, pan, mute/solo, manual pitch shift, timing offset
+- HPF and simple low/presence/air tone controls
+- Envelope-based compressor and dynamic high-band de-esser
+- Reverb/delay send approximation
+- Optional key-based pitch snap (librosa.pyin; experimental)
+- Integrated LUFS measurement (pyloudnorm)
+- 4x oversampled true-peak estimation and conservative global gain cap
+- Optional reference track analysis
 
-1. このフォルダの中身をGitHubの新しいリポジトリにアップロードします。
-2. Renderで **New → Blueprint** を選び、GitHubリポジトリを接続します。
-   - または **New → Web Service** を選び、同じリポジトリを接続します。
-3. `render.yaml` を使う場合はBlueprintとして作成します。
-4. Web Serviceを手動作成する場合は次の設定を使います。
-   - Runtime: Python 3
-   - Build Command: `pip install -r requirements.txt`
-   - Start Command: `uvicorn app:app --host 0.0.0.0 --port $PORT`
-5. Deploy完了後、発行された `https://....onrender.com` を開きます。
-6. `https://....onrender.com/health` が `{"status":"ok", ...}` を返せば起動確認完了です。
+## Deploy on Render
+Build: `pip install -r requirements.txt`
+Start: `uvicorn app:app --host 0.0.0.0 --port $PORT`
 
-## ローカル起動
+Use Python 3.12. Upload this folder's contents to the repository root or set the Render root directory to `vocal_mix_ai_cloud`.
 
-```bash
-pip install -r requirements.txt
-uvicorn app:app --reload
-```
-
-ブラウザで `http://127.0.0.1:8000` を開きます。
-
-## 注意
-
-- この版はクラウド動作確認用のMVPです。大きな音源や長時間音源では無料プランのメモリ制限に達する可能性があります。
-- Render無料Web Serviceは一定時間アクセスがないと停止し、次回アクセス時に起動し直します。
-- 無料環境のファイルシステムは永続保存用ではありません。このアプリは処理済みファイルをレスポンスとして返し、音源を永続保存しません。
-- 外部公開前に、利用者認証、アップロードサイズ制限、ジョブキュー、処理時間制限、エラー処理を追加してください。
-- 本MVPはプロ品質を保証しません。AIによる聴感判断、ピッチ補正、LUFS/True Peak測定などは未実装です。
+## Important limitations
+This is a DSP-based assistant, not a trained mixing model. Automatic pitch correction is experimental and uses a median detected offset rather than note-by-note correction. Timing is manually entered; automatic alignment and phase alignment are not implemented. Reference audio is analyzed but not automatically tone-matched. True-peak control is global gain reduction, not a look-ahead limiter. Listen critically and verify exports in a DAW before release.
