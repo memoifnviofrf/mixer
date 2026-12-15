@@ -35,8 +35,8 @@ a{color:#a9c0ff} .pill{display:inline-block;padding:4px 8px;border-radius:20px;b
 <div class="panel">
 <h2>1. 音源を読み込む</h2>
 <p class="hint">WAV / FLAC / AIFF。複数ファイル対応。ファイル名に vocal、main、harm、chorus、inst、instrumental などを含めると初期分類します。</p>
-<label>音源ファイル（複数選択可）</label><input id="files" type="file" multiple accept=".wav,.flac,.aiff,.aif">
-<div id="filelist" class="hint"></div>
+<label>音源ファイル（複数選択可）</label><input id="files" type="file" multiple>
+<div id="filelist" class="hint"></div><p class="hint">iPad Safari対応：ファイル選択時の形式フィルターは設定していません。WAV / FLAC / AIFFを選択してください。対応形式はサーバー側で確認します。</p>
 </div>
 <div class="panel">
 <h2>2. MIX方式</h2>
